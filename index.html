@@ -51,7 +51,7 @@
     z-index: 9999;
     opacity: 0.35;
   }
-
+  
   .container { max-width: var(--container); margin: 0 auto; padding: 0 60px; }
 
   /* NAV */
@@ -92,10 +92,11 @@
   .logo span { color: var(--cream); }
 
   .nav-links {
-    display: flex;
+    display: none;
     gap: 36px;
     list-style: none;
   }
+  .nav-cta { display: none; }
 
   .nav-links a {
     color: var(--muted-2);
@@ -1011,6 +1012,123 @@
     .price-card { padding: 32px 28px; }
   }
 
+  /* SIDEBAR NAV */
+  #nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 400;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease-in-out;
+  }
+  body.sidebar-open #nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #nav-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(80vw, 300px);
+    background: #111111;
+    border-left: 1px solid var(--border-strong);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(105%);
+    transition: transform 300ms ease-in-out;
+    will-change: transform;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.5);
+  }
+  body.sidebar-open #nav-sidebar { transform: translateX(0); }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .sidebar-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .sidebar-logo span { color: var(--cream); }
+
+  .sidebar-close {
+    width: 36px; height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted-2);
+    cursor: pointer;
+    background: none;
+    font-family: inherit;
+    transition: border-color 200ms, color 200ms;
+    flex-shrink: 0;
+  }
+  .sidebar-close:hover { border-color: var(--gold); color: var(--gold); }
+  .sidebar-close svg { width: 15px; height: 15px; }
+
+  .sidebar-links {
+    list-style: none;
+    padding: 8px 0;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .sidebar-links li { border-bottom: 1px solid var(--border); }
+  .sidebar-links li:last-child { border-bottom: none; }
+  .sidebar-links a {
+    display: flex;
+    align-items: center;
+    padding: 19px 28px 19px 44px;
+    color: var(--muted-2);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    transition: color 200ms ease, padding-left 200ms ease;
+  }
+  .sidebar-links a::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: height 200ms ease;
+  }
+  .sidebar-links a:hover { color: var(--cream); }
+  .sidebar-links a:hover::before { height: 18px; }
+  .sidebar-links a.active { color: var(--gold); }
+  .sidebar-links a.active::before { height: 20px; }
+
+  .sidebar-footer {
+    padding: 24px 28px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .sidebar-footer .btn-primary { width: 100%; justify-content: center; font-size: 0.74rem; }
+
+  .nav-toggle { display: inline-flex !important; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -1019,9 +1137,103 @@
     }
     .reveal { opacity: 1; transform: none; }
   }
+
+  /* ABOUT */
+  .about-header { margin-bottom: 40px; }
+  .about-header .section-title { margin-top: 16px; }
+  .about-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-photo {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(150deg, rgba(200,168,75,0.08), rgba(255,255,255,0.01));
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    position: sticky;
+    top: 100px;
+  }
+  .about-body p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted-2);
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .about-body p:last-of-type { margin-bottom: 0; }
+  .about-process {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .process-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  .process-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .process-desc {
+    font-size: 0.85rem;
+    color: var(--muted-2);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-photo { max-width: 320px; aspect-ratio: 1 / 1; position: static; }
+    .about-process { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .about-process { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
+
+<!-- OVERLAY -->
+<div id="nav-overlay" aria-hidden="true"></div>
+
+<!-- SIDEBAR -->
+<aside id="nav-sidebar" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+  <div class="sidebar-header">
+    <a href="#top" class="sidebar-logo" aria-label="MP Studio home">M<span>P</span></a>
+    <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <ul class="sidebar-links" id="sidebar-links">
+    <li><a href="#top" data-section="top">Home</a></li>
+    <li><a href="#services" data-section="services">Services</a></li>
+    <li><a href="#portfolio" data-section="portfolio">Portfolio</a></li>
+    <li><a href="#about" data-section="about">About</a></li>
+    <li><a href="#contact" data-section="contact">Contact</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a href="#contact" class="btn-primary">Get a Quote</a>
+  </div>
+</aside>
 
 <nav id="nav">
   <div class="nav-inner">
@@ -1034,11 +1246,11 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram (opens in a new tab)">
+      <a href="https://instagram.com/luka_pavlov08" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
       </a>
       <a href="#contact" class="nav-cta">Get a Quote</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </nav>
@@ -1169,7 +1381,7 @@
 </section>
 
 <!-- WHY CHOOSE US -->
-<section class="section why" id="about">
+<section class="section why">
   <div class="section-header reveal">
     <span class="section-tag">Why MP Studio</span>
     <div>
@@ -1389,52 +1601,43 @@
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="section why">
-  <div class="section-header reveal">
-    <span class="section-tag">Testimonials</span>
-    <div>
-      <h2 class="section-title">What clients say after <em>launch</em>.</h2>
-      <p class="section-lede">Don't take our word for it — here's what some of our favorite clients have to say about working with us.</p>
-    </div>
-  </div>
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-body">
+      <div class="about-header reveal">
+        <span class="section-tag">About</span>
+        <h2 class="section-title">The studio behind <em>the work</em>.</h2>
+      </div>
+      <p class="reveal">MP Studio is a boutique web design studio built around one conviction: your website should be your hardest-working team member.</p>
+      <p class="reveal">I'm Luka Pavlov, a designer and developer based in Zagreb. I started MP Studio after years of freelance work with European brands and startups, because I kept seeing the same problem: beautiful sites that didn't convert, and converting sites that looked like 2009.</p>
+      <p class="reveal">I work with a small number of clients at a time — intentionally. Every project gets my full attention, from strategy through launch and beyond.</p>
 
-  <div class="testimonials-grid">
-    <div class="testimonial reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-quote">"MP Studio rebuilt our site in three weeks and conversions jumped 40% the first month. The design is everything we hoped for — and then some."</p>
-      <div class="testimonial-author">
-        <div class="avatar">SA</div>
-        <div>
-          <div class="author-name">Sara Alvarez</div>
-          <div class="author-role">Founder, Atelier Noir</div>
+      <div class="about-process reveal">
+        <div class="process-step">
+          <div class="process-num">— 01</div>
+          <div class="process-name">Discovery</div>
+          <div class="process-desc">Goals, audience, competitors. We map the strategy before touching a pixel.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">— 02</div>
+          <div class="process-name">Design</div>
+          <div class="process-desc">Wireframes to high-fidelity mockups. You approve before we build.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">— 03</div>
+          <div class="process-name">Build</div>
+          <div class="process-desc">Performance-first development. Clean code, 90+ Lighthouse, no bloat.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">— 04</div>
+          <div class="process-name">Launch</div>
+          <div class="process-desc">QA, deploy, handoff, and post-launch support. We don't disappear.</div>
         </div>
       </div>
     </div>
 
-    <div class="testimonial reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-quote">"The process was refreshingly clear. We got a beautiful, fast site on time and on budget — and our team actually enjoys updating it."</p>
-      <div class="testimonial-author">
-        <div class="avatar">MK</div>
-        <div>
-          <div class="author-name">Marcus Klein</div>
-          <div class="author-role">CMO, Lumen</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="testimonial reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-quote">"Strategic, detail-obsessed, and fast. They pushed back on the right things and our new landing page is pulling double the leads of the old one."</p>
-      <div class="testimonial-author">
-        <div class="avatar">EM</div>
-        <div>
-          <div class="author-name">Elena Morelli</div>
-          <div class="author-role">Head of Growth, Nova</div>
-        </div>
-      </div>
-    </div>
+    <div class="about-photo reveal" aria-hidden="true">MP</div>
   </div>
 </section>
 
@@ -1507,24 +1710,32 @@
 
   <div class="faq-wrapper">
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">How long does a project take?<span class="faq-icon" aria-hidden="true"></span></button>
+      <button type="button" class="faq-question" aria-expanded="false">How long does a project take?<span class="faq-icon" aria-hidden="true"></span></button>
       <div class="faq-answer"><div class="faq-answer-inner">Most websites launch in 2–4 weeks. Landing pages can go live in under a week. E-commerce and custom builds typically take 4–8 weeks depending on scope.</div></div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">Do you write copy and provide images?<span class="faq-icon" aria-hidden="true"></span></button>
+      <button type="button" class="faq-question" aria-expanded="false">Do you write copy and provide images?<span class="faq-icon" aria-hidden="true"></span></button>
       <div class="faq-answer"><div class="faq-answer-inner">Yes. Every package includes copy polish. Full copywriting and photography direction are available in Standard and Premium packages.</div></div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">Which platforms do you build on?<span class="faq-icon" aria-hidden="true"></span></button>
+      <button type="button" class="faq-question" aria-expanded="false">Which platforms do you build on?<span class="faq-icon" aria-hidden="true"></span></button>
       <div class="faq-answer"><div class="faq-answer-inner">We work with modern stacks: Webflow, Shopify, Next.js, Astro, and headless CMSs like Sanity. We'll recommend the best fit for your goals.</div></div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">Do you offer ongoing support after launch?<span class="faq-icon" aria-hidden="true"></span></button>
+      <button type="button" class="faq-question" aria-expanded="false">Do you offer ongoing support after launch?<span class="faq-icon" aria-hidden="true"></span></button>
       <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Every project includes post-launch support. Monthly care plans are available for updates, optimization, and new features.</div></div>
     </div>
     <div class="faq-item reveal">
-      <button class="faq-question" aria-expanded="false">Will my new site rank on Google?<span class="faq-icon" aria-hidden="true"></span></button>
+      <button type="button" class="faq-question" aria-expanded="false">Will my new site rank on Google?<span class="faq-icon" aria-hidden="true"></span></button>
       <div class="faq-answer"><div class="faq-answer-inner">Every site we ship is fast, accessible, and built with SEO best practices. For redesigns, we carefully preserve your existing rankings with a proper migration plan.</div></div>
+    </div>
+    <div class="faq-item reveal">
+      <button type="button" class="faq-question" aria-expanded="false">Can I pay in installments?<span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes. We typically split into 50% upfront and 50% on launch. Custom payment plans are available for Premium projects — just ask.</div></div>
+    </div>
+    <div class="faq-item reveal">
+      <button type="button" class="faq-question" aria-expanded="false">What if I need changes after launch?<span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">Every package includes a post-launch revision window. After that, we offer monthly care plans for ongoing updates, optimization, and new features — or ad-hoc hours if you prefer.</div></div>
     </div>
   </div>
 </section>
@@ -1553,7 +1764,7 @@
           </span>
           <div>
             <div class="contact-detail-label">Instagram</div>
-            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">@mp.studio</a>
+            <a href="https://instagram.com/luka_pavlov08" target="_blank" rel="noopener noreferrer">@luka_pavlov08</a>
           </div>
         </div>
         <div class="contact-detail">
@@ -1568,10 +1779,8 @@
       </div>
     </div>
 
-    <form class="contact-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" action="/thank-you">
-      <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="subject" value="New project inquiry from MP Studio website" />
-      <p class="form-honeypot"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+    <form class="contact-form reveal" id="contact-form" action="mailto:luka.pavlov79@gmail.com" method="POST">
+      <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" />
 
       <div class="form-row">
         <div class="form-field">
@@ -1629,14 +1838,11 @@
       <div class="footer-logo">M<span>P</span> Studio</div>
       <p>We design high-performing websites that look beautiful and convert visitors into customers.</p>
       <div class="footer-socials">
-        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram (opens in a new tab)">
+        <a href="https://instagram.com/luka_pavlov08" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram (opens in a new tab)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Twitter (opens in a new tab)">
+        <a href="https://x.com/LukaPavlov18" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="X (opens in a new tab)">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7.5 8.6L22 21h-6.8l-5.3-6.9L3.6 21H.6l8-9.1L0 3h6.9l4.8 6.3L18 3zm-1.2 16h1.7L6.3 4.9H4.5L16.8 19z"/></svg>
-        </a>
-        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn (opens in a new tab)">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4a1 1 0 00-1 1v16a1 1 0 001 1h16a1 1 0 001-1V4a1 1 0 00-1-1zM8.3 18.3H5.7V9.7h2.6v8.6zM7 8.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11.3 9.8h-2.6v-4.2c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.1-.1.4-.1.6v4.3H10.4V9.7H13v1.1c.3-.5 1-1.3 2.3-1.3 1.7 0 3 1.1 3 3.5v5.3z"/></svg>
         </a>
       </div>
     </div>
@@ -1666,7 +1872,7 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:luka.pavlov79@gmail.com">luka.pavlov79@gmail.com</a></li>
-        <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://instagram.com/luka_pavlov08" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         <li><a href="#contact">Get a Quote</a></li>
       </ul>
     </div>
@@ -1688,17 +1894,53 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Mobile menu
+  // Sidebar menu
   const toggle = document.getElementById('nav-toggle');
-  const navLinks = document.getElementById('nav-links');
-  toggle.addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    document.body.classList.remove('menu-open');
+  const sidebar = document.getElementById('nav-sidebar');
+  const overlay = document.getElementById('nav-overlay');
+  const closeBtn = document.getElementById('sidebar-close');
+  const sidebarLinks = document.querySelectorAll('#sidebar-links a');
+
+  function openSidebar() {
+    document.body.classList.add('sidebar-open');
+    document.body.style.overflow = 'hidden';
+    toggle.setAttribute('aria-expanded', 'true');
+    sidebar.removeAttribute('aria-hidden');
+    closeBtn.focus();
+  }
+  function closeSidebar() {
+    document.body.classList.remove('sidebar-open');
+    document.body.style.overflow = '';
     toggle.setAttribute('aria-expanded', 'false');
-  }));
+    sidebar.setAttribute('aria-hidden', 'true');
+    toggle.focus();
+  }
+
+  toggle.addEventListener('click', () => {
+    document.body.classList.contains('sidebar-open') ? closeSidebar() : openSidebar();
+  });
+  closeBtn.addEventListener('click', closeSidebar);
+  overlay.addEventListener('click', closeSidebar);
+  sidebarLinks.forEach(a => a.addEventListener('click', closeSidebar));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) closeSidebar();
+  });
+
+  // Active sidebar link tracking
+  const sectionIds = ['top', 'services', 'portfolio', 'about', 'contact'];
+  const updateActive = () => {
+    const scrollY = window.scrollY + window.innerHeight * 0.35;
+    let current = sectionIds[0];
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) current = id;
+    });
+    sidebarLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('data-section') === current);
+    });
+  };
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
 
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
@@ -1725,32 +1967,41 @@
     });
   });
 
-  // Contact form AJAX submit
+  // Contact form \u2014 mailto
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.className = 'form-status';
-    status.textContent = '';
 
-    const formData = new FormData(form);
-    try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString(),
-      });
-      if (res.ok) {
-        status.classList.add('success');
-        status.textContent = 'Thanks! Your inquiry is in. We\u2019ll reply within 24 hours.';
-        form.reset();
-      } else {
-        throw new Error('Network response was not ok');
-      }
-    } catch (err) {
-      status.classList.add('error');
-      status.textContent = 'Something went wrong. Please email luka.pavlov79@gmail.com directly.';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name    = form.querySelector('#name').value.trim();
+    const email   = form.querySelector('#email').value.trim();
+    const budget  = form.querySelector('#budget').value;
+    const message = form.querySelector('#message').value.trim();
+
+    if (!name || !email || !message) {
+      status.className = 'form-status error';
+      status.textContent = 'Please fill in all required fields.';
+      return;
     }
+
+    const budgetLabels = {
+      'under-2k': 'Under \u20ac2,000', '2k-5k': '\u20ac2,000\u2013\u20ac5,000',
+      '5k-10k': '\u20ac5,000\u2013\u20ac10,000', '10k-25k': '\u20ac10,000\u2013\u20ac25,000',
+      '25k-plus': '\u20ac25,000+', 'not-sure': 'Not sure yet', '': 'Not specified'
+    };
+
+    const subject = encodeURIComponent('New inquiry from ' + name);
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Budget: ' + (budgetLabels[budget] || budget) + '\n\n' +
+      'Message:\n' + message
+    );
+
+    window.location.href = 'mailto:luka.pavlov79@gmail.com?subject=' + subject + '&body=' + body;
+    status.className = 'form-status success';
+    status.textContent = 'Your email client should open now. If not, email us directly at luka.pavlov79@gmail.com.';
+    form.reset();
   });
 </script>
 
